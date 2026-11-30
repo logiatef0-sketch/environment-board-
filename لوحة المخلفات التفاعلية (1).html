@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المخلفات التفاعلية</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg1:#071226;--bg2:#10305c;--pn:#14284d;--pn2:#1d3a6b;--tx:#eaf2ff;--mu:#9db6dc;--ac:#4cc9f0;--gn:#2ee6a6;--yl:#ffd166;--rd:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--bg1),var(--bg2));color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;user-select:none}
+header{text-align:center;padding:14px 10px 0}
+h1{margin:0;font-size:1.7rem;letter-spacing:.5px}
+header small{color:var(--mu)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px}
+nav button{flex:0 0 auto;border:2px solid var(--pn2);border-radius:14px;padding:10px 16px;font:inherit;font-weight:700;background:var(--pn);color:var(--mu);cursor:pointer;transition:.2s}
+nav button.on{background:var(--ac);color:#04243a;border-color:var(--ac);box-shadow:0 0 18px #4cc9f066}
+main{padding:4px 14px 50px;max-width:920px;margin:auto}
+section{display:none}section.on{display:block;animation:pop .35s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+h2{font-size:1.5rem;margin:6px 0;text-align:center}
+.h{text-align:center;color:var(--mu);margin:0 0 14px}
+.panel{background:var(--pn);border:2px solid var(--pn2);border-radius:22px;padding:16px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--pn);border:2px solid var(--pn2);border-radius:22px;padding:16px;text-align:center;cursor:pointer;transition:.2s}
+.tile:active{transform:scale(.96)}
+.tile .n{font-size:2.6rem;font-weight:900;color:var(--ac);line-height:1.1}
+.tile .l{font-weight:700}
+.tile .d{display:none;color:var(--mu);font-size:.95rem;margin-top:6px}
+.tile.open{border-color:var(--ac)}.tile.open .d{display:block;animation:pop .3s}
+.seg{display:flex;height:54px;border-radius:16px;overflow:hidden;margin:10px 0}
+.seg div{display:flex;align-items:center;justify-content:center;font-weight:800;color:#04243a;cursor:pointer;transition:flex .4s}
+.seg div.big{flex:2.2!important}
+.info{min-height:3em;text-align:center;font-weight:600}
+label{display:block;font-weight:700;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--ac);height:34px}
+.toggle{display:flex;gap:8px;margin:8px 0}
+.toggle button,.btn{flex:1;border:2px solid var(--pn2);background:var(--pn2);color:var(--tx);border-radius:14px;padding:12px;font:inherit;font-weight:800;cursor:pointer}
+.toggle button.on{background:var(--ac);color:#04243a;border-color:var(--ac)}
+.btn{background:var(--gn);color:#033;border:0;display:block;width:100%;margin-top:10px;box-shadow:0 4px 0 #0005}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.res div{background:var(--pn2);border-radius:16px;padding:10px}
+.res b{display:block;font-size:1.6rem;color:var(--yl)}
+.score{display:flex;justify-content:center;gap:10px;font-weight:800;margin:6px 0}
+.score span{background:var(--pn);border:2px solid var(--pn2);border-radius:20px;padding:4px 14px}
+.items{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0;min-height:96px}
+.item{background:var(--pn2);border:3px solid var(--pn2);border-radius:18px;padding:8px 14px;font-weight:700;text-align:center;cursor:pointer;transition:.15s}
+.item .e{font-size:2.4rem;display:block}
+.item.sel{border-color:var(--yl);transform:translateY(-6px) scale(1.1);box-shadow:0 0 18px #ffd16688}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bin{border-radius:22px;min-height:170px;padding:8px;text-align:center;cursor:pointer;font-weight:800;color:#04243a;box-shadow:0 6px 0 #0006}
+.bin .e{font-size:2.8rem;display:block}
+.bin .it{font-size:1.5rem;display:inline-block;animation:pop .3s}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.msg{text-align:center;font-size:1.25rem;font-weight:800;min-height:1.8em}
+.mats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mats button{background:var(--pn);border:2px solid var(--pn2);border-radius:16px;padding:10px 2px;color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+.mats button span{font-size:2.2rem;display:block}
+.mats button.on{border-color:var(--ac);background:var(--pn2)}
+.track{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;position:relative}
+.track:before{content:"";position:absolute;top:50%;right:0;left:0;height:4px;background:var(--pn2)}
+.dot{position:relative;width:36px;height:36px;border-radius:50%;background:var(--pn2);display:flex;align-items:center;justify-content:center;font-weight:800;transition:.3s}
+.dot.done{background:var(--gn);color:#033}.dot.cur{background:var(--ac);color:#04243a;transform:scale(1.3);box-shadow:0 0 16px var(--ac)}
+.stage{text-align:center;min-height:120px}
+.stage .big{font-size:4rem;animation:pop .35s}
+.stage p{font-size:1.25rem;font-weight:700;margin:4px 0}
+.idea{background:linear-gradient(135deg,#2e6bd6,#6a3fd1);border-radius:20px;padding:14px;text-align:center;font-weight:700;margin-top:10px;animation:pop .4s}
+.row{background:var(--pn);border:2px solid var(--pn2);border-radius:20px;padding:12px 16px;margin:10px 0;cursor:pointer}
+.row .e{font-size:2.4rem;vertical-align:middle;margin-inline-end:8px}
+.row b{font-size:1.3rem}
+.row .t{display:none;font-weight:700;color:var(--yl);margin-top:4px}
+.row.open{border-color:var(--ac)}.row.open .t{display:block;animation:pop .3s}
+.tr{background:#0006;border-radius:10px;height:16px;margin-top:8px;overflow:hidden}
+.bar{height:100%;width:0;border-radius:10px;transition:width .9s}
+.opt{display:block;width:100%;margin:8px 0;padding:14px;border:2px solid var(--pn2);border-radius:16px;background:var(--pn2);color:var(--tx);font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}
+.opt.ok{background:var(--gn);color:#033;border-color:var(--gn)}.opt.bad{opacity:.4}
+.q b{display:block;font-size:1.35rem;text-align:center;margin-bottom:8px}
+.src{color:var(--mu);font-size:.8rem;text-align:center;margin-top:8px}
+.conf{position:fixed;top:-50px;font-size:2rem;pointer-events:none;z-index:99;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:560px){.bin{min-height:140px;font-size:.9rem}h1{font-size:1.4rem}.mats button{font-size:.75rem}}
+</style>
+</head>
+<body>
+<header><h1>♻️ لوحة المخلفات التفاعلية</h1><small>اضغط، جرّب، واكتشف</small></header>
+<nav id="nav"></nav>
+<main>
+
+<section>
+<h2>📊 1 · الأرقام</h2>
+<p class="h">اضغط على أي رقم لتعرف المزيد</p>
+<div class="tiles">
+<div class="tile"><div class="n" data-to="22">0</div><div class="l">مليون طن مخلفات بلدية في مصر سنويًا</div><div class="d">تتراوح التقديرات بين 21 و27 مليون طن حسب المصدر والسنة.</div></div>
+<div class="tile"><div class="n" data-to="100">0</div><div class="l">+ مليون طن إجمالي المخلفات الصلبة</div><div class="d">يشمل الزراعية والصناعية والبناء، وفق تقدير 2024 المنشور.</div></div>
+<div class="tile"><div class="n" data-to="2">0</div><div class="l">مليار طن مخلفات بلدية في العالم سنويًا</div><div class="d">أكثر من ملياري طن، وفق تقرير البنك الدولي (بيانات 2016).</div></div>
+</div>
+<div class="panel">
+<b>🥗 ماذا يوجد في صندوق القمامة المصري؟</b>
+<div class="seg" id="seg"></div>
+<div class="info" id="segi">اضغط على أي جزء</div>
+</div>
+<div class="panel">
+<b>🧮 احسب مخلفات أسرتك</b>
+<div class="toggle"><button class="on" data-r="0.7">🏙️ مدينة</button><button data-r="0.4">🌾 ريف</button></div>
+<label>عدد أفراد الأسرة: <span id="mv">4</span></label>
+<input type="range" id="mem" min="1" max="10" value="4">
+<div class="res"><div><b id="r1">0</b>كجم يوميًا</div><div><b id="r2">0</b>كجم سنويًا</div><div><b id="r3">0</b>كجم عضوي</div></div>
+<div class="info" id="ri"></div>
+<div class="src">المتوسط: 0.7 كجم للفرد يوميًا في المدن و0.4 في الريف. الأرقام تقريبية.</div>
+</div>
+</section>
+
+<section>
+<h2>🧺 2 · تحدي الفرز</h2>
+<p class="h">اضغط على القطعة ثم الصندوق الصحيح</p>
+<div class="score"><span id="sc">⭐ 0</span><span id="st">🔥 0</span><span id="lf">🧩 9</span></div>
+<div class="items" id="items"></div>
+<div class="bins" id="bins"></div>
+<div class="msg" id="smsg"></div>
+<button class="btn" onclick="initSort()">🔄 العب مرة أخرى</button>
+</section>
+
+<section>
+<h2>🏭 3 · رحلة إعادة التدوير</h2>
+<p class="h">اختر مادة وتابع رحلتها خطوة بخطوة</p>
+<div class="mats" id="mats"></div>
+<div class="panel" id="jr"><div class="stage"><p>👆 اختر مادة لتبدأ</p></div></div>
+</section>
+
+<section>
+<h2>⏳ 4 · كم تحتاج لتتحلل؟</h2>
+<p class="h">اضغط على كل مادة (مدد تقريبية)</p>
+<div id="decay"></div>
+</section>
+
+<section>
+<h2>🏆 5 · التحدي الكبير</h2>
+<div class="panel q" id="quiz"></div>
+</section>
+
+</main>
+<script>
+var AC;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.15))}catch(e){}}
+function confetti(){var a=["🎉","⭐","♻️","🌟","🌱","🎊"];for(var i=0;i<30;i++){var s=document.createElement("span");s.className="conf";s.textContent=a[i%a.length];s.style.left=Math.random()*95+"%";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},3000,s)}}
+var names=["الأرقام","الفرز","رحلة التدوير","التحلل","التحدي"],secs=document.querySelectorAll("section"),nav=document.getElementById("nav");
+names.forEach(function(n,i){var b=document.createElement("button");b.textContent=(i+1)+" · "+n;b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(i){secs.forEach(function(s,j){s.classList.toggle("on",i===j)});nav.querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",i===j)});window.scrollTo(0,0);if(i===0)count()}
+function count(){document.querySelectorAll(".n").forEach(function(n){var to=+n.dataset.to,v=0,t=setInterval(function(){v+=Math.max(1,Math.ceil(to/30));if(v>=to){v=to;clearInterval(t)}n.textContent=v},35)})}
+document.querySelectorAll(".tile").forEach(function(c){c.onclick=function(){c.classList.toggle("open");beep(520)}});
+show(0);
+
+/* composition */
+var comp=[["🌱 عضوي",56,"#2ee6a6","بقايا الطعام والنباتات: أكثر من نصف القمامة تقريبًا، ويمكن تحويلها إلى سماد."],["♻️ قابل للتدوير",24,"#4cc9f0","ورق وبلاستيك ومعادن وزجاج. أغلبها يُجمع عبر القطاع غير الرسمي."],["🗑️ أخرى",20,"#ffd166","أقمشة ومواد خاملة وأشياء يصعب فرزها."]];
+var sg=document.getElementById("seg");
+comp.forEach(function(c){var d=document.createElement("div");d.style.flex=c[1];d.style.background=c[2];d.textContent=c[1]+"%";d.onclick=function(){sg.querySelectorAll("div").forEach(function(x){x.classList.remove("big")});d.classList.add("big");document.getElementById("segi").textContent=c[0]+" — "+c[3];beep(600)};sg.appendChild(d)});
+var rate=.7;
+function calc(){var m=+document.getElementById("mem").value,d=m*rate,y=Math.round(d*365);document.getElementById("mv").textContent=m;
+ document.getElementById("r1").textContent=d.toFixed(1);document.getElementById("r2").textContent=y;document.getElementById("r3").textContent=Math.round(y*.56);
+ document.getElementById("ri").textContent="💡 لو فرزتم المخلفات يمكنكم تحويل نحو "+Math.round(y*.56)+" كجم من العضوي إلى سماد كل سنة!"}
+document.getElementById("mem").oninput=calc;
+document.querySelectorAll(".toggle button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".toggle button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");rate=+b.dataset.r;calc();beep(500)}});
+calc();
+
+/* sorting */
+var data=[["🍌","قشر موز","o"],["🥬","خضار","o"],["🍞","خبز قديم","o"],["📰","جريدة","p"],["📦","كرتونة","p"],["📄","ورق","p"],["🧴","زجاجة مياه","m"],["🥫","علبة صفيح","m"],["🥤","كوب بلاستيك","m"]];
+var bins=[["o","🌱","عضوي","#2ee6a6"],["p","📘","ورق","#4cc9f0"],["m","🥤","بلاستيك ومعادن","#ffd166"]];
+var sel=null,left=0,score=0,streak=0;
+function upd(){document.getElementById("sc").textContent="⭐ "+score;document.getElementById("st").textContent="🔥 "+streak;document.getElementById("lf").textContent="🧩 "+left}
+function initSort(){var it=document.getElementById("items"),bn=document.getElementById("bins");it.innerHTML="";bn.innerHTML="";sel=null;left=data.length;score=0;streak=0;upd();document.getElementById("smsg").textContent="";
+ data.slice().sort(function(){return Math.random()-.5}).forEach(function(d){var e=document.createElement("div");e.className="item";e.innerHTML="<span class='e'>"+d[0]+"</span>"+d[1];e._k=d[2];e._e=d[0];e.onclick=function(){if(sel)sel.classList.remove("sel");sel=e;e.classList.add("sel");beep(440,.08)};it.appendChild(e)});
+ bins.forEach(function(b){var e=document.createElement("div");e.className="bin";e.style.background=b[3];e.innerHTML="<span class='e'>"+b[1]+"</span>"+b[2]+"<div></div>";
+  e.onclick=function(){var m=document.getElementById("smsg");if(!sel){m.textContent="👆 اختر قطعة أولًا";return}
+   if(sel._k===b[0]){var s=document.createElement("span");s.className="it";s.textContent=sel._e;e.lastChild.appendChild(s);sel.remove();sel=null;left--;streak++;score+=10+streak;beep(780);m.textContent=streak>2?"🔥 سلسلة "+streak+" متتالية!":"أحسنت! 👏";if(!left){m.textContent="🎉 فرزت كل شيء! نقاطك "+score;confetti();beep(1040,.4)}}
+   else{streak=0;score=Math.max(0,score-2);beep(180,.25);m.textContent="❌ جرّب صندوقًا آخر";e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake")}upd()};bn.appendChild(e)})}
+initSort();
+
+/* journey */
+var mt=[["🧴","بلاستيك",["نجمع الزجاجات","نفرزها حسب النوع","نغسلها ونقطعها رقائق","نصهرها إلى حبيبات","نصنع منتجًا جديدًا"],["🧺","🔍","✂️","🔥","👕"],"ألياف تصنع ملابس وحقائب","حوّل الزجاجة إلى إصيص زرع أو علبة أقلام ✏️"],
+["📰","ورق",["نجمع الورق","نفتّته مع الماء إلى عجينة","ننظف الأحبار والشوائب","نضغط ونجفف","لفات ورق جديدة"],["🧺","💧","🧼","🗜️","📃"],"كراسات وكراتين جديدة","اصنع صناديق هدايا من الكراتين القديمة 🎁"],
+["🍾","زجاج",["نجمع الزجاج حسب اللون","نسحقه","نصهره في الفرن","نشكّله","زجاجات جديدة"],["🧺","🔨","🔥","🫧","🍾"],"زجاج جديد بنفس الجودة","استخدم البرطمانات لتخزين الطعام والتوابل 🫙"],
+["🥫","معادن",["نجمع العلب","نفصلها بالمغناطيس","نضغطها ونصهرها","نصبّها في قوالب","منتجات معدنية جديدة"],["🧺","🧲","🔥","🏗️","🔩"],"قطع غيار وأدوات جديدة","اجعل العلب حاملات أقلام ملونة 🎨"],
+["🍌","عضوي",["نجمع بقايا الطعام","نخلطها مع أوراق جافة","نرطّبها ونقلّبها","تتخمر أسابيع","نحصل على سماد"],["🧺","🍂","💦","⏳","🌱"],"سماد طبيعي للنباتات","اصنع كومبوست منزليًا في وعاء بغطاء 🌿"]];
+var mats=document.getElementById("mats"),jr=document.getElementById("jr"),cur=0,stp=0;
+mt.forEach(function(m,i){var b=document.createElement("button");b.innerHTML="<span>"+m[0]+"</span>"+m[1];b.onclick=function(){mats.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cur=i;stp=0;draw();beep(500)};mats.appendChild(b)});
+function draw(){var m=mt[cur],h="<div class='track'>";m[2].forEach(function(_,i){h+="<div class='dot "+(i<stp?"done":i===stp?"cur":"")+"'>"+(i<stp?"✓":i+1)+"</div>"});h+="</div>";
+ if(stp<m[2].length){h+="<div class='stage'><div class='big'>"+m[3][stp]+"</div><p>"+m[2][stp]+"</p></div><button class='btn' id='nx'>الخطوة التالية ⬅️</button>"}
+ else{h+="<div class='stage'><div class='big'>✨</div><p>النتيجة: "+m[4]+"</p></div><div class='idea'>💡 فكرة في بيتك: "+m[5]+"</div><button class='btn' id='nx'>🔄 أعد الرحلة</button>"}
+ jr.innerHTML=h;document.getElementById("nx").onclick=function(){if(stp>=m[2].length){stp=0}else{stp++;beep(500+stp*100);if(stp===m[2].length){confetti();beep(1040,.4)}}draw()}}
+
+/* decay */
+var dec=[["🍌","قشر موز","من 2 إلى 5 أسابيع",4,"#2ee6a6"],["📰","جريدة","من شهرين إلى 6 شهور",12,"#4cc9f0"],["🥫","علبة صفيح","حوالي 50 سنة",50,"#ffd166"],["🛍️","كيس بلاستيك","من 20 إلى 100 سنة",75,"#ff9f43"],["🧴","زجاجة بلاستيك","حوالي 450 سنة",92,"#ff6b6b"],["🍾","زجاجة زجاج","أكثر من 1000 سنة",100,"#b388ff"]];
+var dv=document.getElementById("decay");
+dec.forEach(function(d){var r=document.createElement("div");r.className="row";r.innerHTML="<span class='e'>"+d[0]+"</span><b>"+d[1]+"</b><div class='t'>⏳ "+d[2]+"</div><div class='tr'><div class='bar' style='background:"+d[4]+"'></div></div>";
+ r.onclick=function(){r.classList.toggle("open");r.querySelector(".bar").style.width=r.classList.contains("open")?d[3]+"%":"0";beep(300+d[3]*5)};dv.appendChild(r)});
+
+/* quiz */
+var qs=[["أي مما يلي مخلف عضوي؟",["🥫 علبة صفيح","🍊 قشر برتقال","🍾 زجاجة"],1],["ماذا نفعل بالبطاريات القديمة؟",["نرميها في القمامة","نحرقها","نسلّمها لمكان تجميع خاص"],2],["أي مادة تحتاج أطول وقت لتتحلل؟",["📰 الجريدة","🍌 قشر الموز","🍾 الزجاج"],2],["ما أكبر نسبة في قمامة المصريين؟",["عضوي","بلاستيك","زجاج"],0],["ماذا يعني Reuse؟",["أعد الاستخدام","قلّل","أحرق"],0],["أفضل بديل للأكياس البلاستيكية؟",["كيس قماش","كيس أكبر","لا شيء"],0]];
+var qi=0,qc=0,qd=document.getElementById("quiz");
+function renderQ(){
+ if(qi>=qs.length){var s="";for(var i=0;i<qs.length;i++)s+=i<qc?"⭐":"☆";qd.innerHTML="<b style='font-size:2rem'>"+s+"</b><b>نتيجتك: "+qc+" من "+qs.length+"</b><button class='btn' onclick='qi=0;qc=0;renderQ()'>🔄 ابدأ من جديد</button>";if(qc>=5){confetti();beep(1040,.4)}return}
+ var q=qs[qi];qd.innerHTML="<b>سؤال "+(qi+1)+" من "+qs.length+"<br>"+q[0]+"</b>";
+ q[1].forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.onclick=function(){var a=qd.querySelectorAll(".opt");a.forEach(function(x){x.onclick=null;x.classList.add("bad")});a[q[2]].classList.remove("bad");a[q[2]].classList.add("ok");if(i===q[2]){qc++;beep(780)}else beep(180,.25);
+   var n=document.createElement("button");n.className="btn";n.textContent="التالي ⬅️";n.onclick=function(){qi++;renderQ()};qd.appendChild(n)};qd.appendChild(b)})}
+renderQ();
+</script>
+</body>
+</html>
